@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auth Page</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="login-box" id="loginBox">
+            <h2>Sign In With</h2>
+            <div class="social-login">
+                <button class="facebook">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </button>
+                <button class="google">
+                    <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google logo" />
+                    Google
+                </button>
+            </div>
+
+            <form action="/login" method="POST">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" placeholder="Enter your username" required />
+
+                <label for="password">Password <a href="#">Forgot?</a></label>
+                <div class="password-wrapper">
+                    <input id="password" type="password" name="password" placeholder="Enter your password" required />
+                    <i class="fa fa-eye toggle-eye" onclick="togglePassword('password', this)"></i>
+                </div>
+
+                <button type="submit" class="signin-btn">Sign In</button>
+            </form>
+
+            <p class="switch-text">Not a member? <a href="#" onclick="showSignUp()">Sign up now</a></p>
+        </div>
+
+        <div class="login-box" id="signupBox" style="display: none;">
+            <h2>Create Account</h2>
+            <form action="/signup" method="POST">
+                <label for="new-username">Username</label>
+                <input id="new-username" type="text" name="username" placeholder="Choose a username" required />
+
+                <label for="password1">Password</label>
+                <div class="password-wrapper">
+                    <input id="password1" type="password" name="password1" placeholder="Enter your password" required />
+                    <i class="fa fa-eye toggle-eye" onclick="togglePassword('password1', this)"></i>
+                </div>
+                <small id="error1" class="error-text">Password required</small>
+
+                <label for="password2">Confirm Password</label>
+                <div class="password-wrapper">
+                    <input id="password2" type="password" name="password2" placeholder="Confirm your password"
+                        required />
+                    <i class="fa fa-eye toggle-eye" onclick="togglePassword('password2', this)"></i>
+                </div>
+                <small id="error2" class="error-text">Please confirm password</small>
+
+                <button type="button" class="signin-btn" onclick="checkPasswords()">Sign Up</button>
+            </form>
+
+            <p class="switch-text">Already a member? <a href="#" onclick="showLogin()">Sign in</a></p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(id, element) {
+            const input = document.getElementById(id);
+            if (input.type === "password") {
+                input.type = "text";
+                element.classList.remove("fa-eye");
+                element.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                element.classList.remove("fa-eye-slash");
+                element.classList.add("fa-eye");
+            }
+        }
+
+        function checkPasswords() {
+            const p1 = document.getElementById("password1");
+            const p2 = document.getElementById("password2");
+            const e1 = document.getElementById("error1");
+            const e2 = document.getElementById("error2");
+
+            let valid = true;
+
+            p1.classList.remove("error", "success");
+            p2.classList.remove("error", "success");
+            e1.style.display = "none";
+            e2.style.display = "none";
+
+            if (p1.value === "") {
+                e1.style.display = "block";
+                p1.classList.add("error");
+                valid = false;
+            }
+            if (p2.value === "") {
+                e2.style.display = "block";
+                p2.classList.add("error");
+                valid = false;
+            }
+
+            if (valid) {
+                if (p1.value !== p2.value) {
+                    alert("Passwords do not match!");
+                    p1.classList.add("error");
+                    p2.classList.add("error");
+                } else {
+                    alert("Account created successfully!");
+                    p1.classList.add("success");
+                    p2.classList.add("success");
+                }
+            }
+        }
+
+        function showSignUp() {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("signupBox").style.display = "block";
+        }
+
+        function showLogin() {
+            document.getElementById("signupBox").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+        }
+    </script>
+</body>
+
+</html>
